@@ -4,6 +4,14 @@
 
 網址：https://snoopyteacher888.github.io/hanlin-math-6/
 
+## 🎡 樂園地圖（打開就是一張樂園平面圖）
+- 每個單元是一個區域（色塊），點進去看這區的關卡和住在這裡的小動物（一區一隻，13 種動物輪流）。
+- **玩完一關得到幾顆星，就得到幾份糧食**，只能餵這一區的小動物。按「餵牠吃」一次吃 1 份，吃 10 份就吃飽了（開心）。
+- 每過一天飽足度 −5，大約兩天後又會肚子餓，要回來玩關卡再餵。
+- 紀錄存在這台裝置（全班一起養）。設定（手機版／網頁版、注音、自動念題目、音效）在右上角 ⚙️。
+- 動物圖放 `images/animals/aXX-hungry|eating|happy|food.webp`；還沒有圖時顯示灰色剪影。給畫圖 AI 的說明在 `docs/codex-animals.md`。
+- 程式：`js/parkcore.js`（區域、糧食、餵食、每天變餓的規則，有測試 `node tests/park.test.js`）、`js/park.js`（地圖和區域面板）。
+
 ## 程式在哪裡改
 三、五、六年級的數學網站用**同一套程式**，只有 `js/site.js`（年級）和這個 README 不一樣。
 - 遊戲、題目、樣式都在 [`nani-math-3`](https://github.com/snoopyteacher888/nani-math-3) 修改。
