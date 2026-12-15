@@ -44,7 +44,7 @@ html.zhuyin .timer-sec b, html.zhuyin .score b {
 .t-msg.bad > div, .t-msg.tip > span { flex: 1; min-width: 0; }
 
 /* ===== 地圖 ===== */
-.map { max-width: 1080px; margin: 0 auto; padding: clamp(18px, 4vh, 40px) 16px 48px; }
+.map { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
 .map-hero { text-align: center; }
 .map-hero .logo { font-size: clamp(44px, 8vw, 64px); line-height: 1; }
 .map-hero h1 { margin: 8px 0 0; font-size: clamp(30px, 5vw, 46px); letter-spacing: .04em; }
@@ -501,11 +501,11 @@ html.dev-phone #game .moves { display: none; }
 .arena { flex: none; position: relative; height: 78px; margin: 6px auto 0; width: min(100% - 24px, 560px); border-radius: 18px; background: linear-gradient(#EAF4FB, #F6F1E4 70%); border: 2px solid var(--line); overflow: hidden; }
 .arena::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #CFE3A8; border-top: 2px solid #A9C77A; }
 .ar-fox, .ar-mon { position: absolute; bottom: 4px; width: 64px; height: 64px; z-index: 1; }
-.ar-fox { left: 14px; }
+.ar-fox { left: 14px; width: 48px; height: 72px; bottom: 2px; }
 .ar-mon { right: 14px; width: 70px; height: 70px; }
 .ar-fox svg, .ar-mon svg { width: 100%; height: 100%; display: block; }
 .ar-hp { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); width: 42%; height: 14px; border-radius: 999px; background: #fff; border: 2px solid var(--ink-soft); overflow: hidden; z-index: 1; }
-.ar-hp i { display: block; height: 100%; width: 100%; background: var(--bad); border-radius: 999px; transition: width .35s; }
+.ar-hp i { display: block; height: 100%; width: var(--hp, 100%); background: var(--bad); border-radius: 999px; transition: width .35s; }
 .ar-hp i.low { animation: pulse 1s infinite; }
 .ar-mon .mf-hurt, .ar-mon .mf-laugh { display: none; }
 .ar-mon.hurt .mf-normal, .ar-mon.hurt-big .mf-normal, .ar-mon.down .mf-normal, .ar-mon.laugh .mf-normal { display: none; }
@@ -609,17 +609,14 @@ html.zhuyin .w-text { line-height: 2.4; }
 .end-food b { color: var(--brand); }
 
 /* ===== 樂園地圖（js/park.js）：橫式立體鳥瞰圖，設施放在草地上 ===== */
-.park { position: relative; width: min(100%, 1240px); margin: 14px auto 0; border-radius: 22px; overflow: hidden; background: #6FA24F;
-  box-shadow: 0 8px 0 rgba(60, 90, 40, .35); }
+.park { position: relative; isolation: isolate; flex: 1; min-height: 0; width: 100%; overflow: auto; background: #6FA24F; scrollbar-width: none; -webkit-overflow-scrolling: touch; cursor: grab; }
+.park::-webkit-scrollbar { display: none; }
+.park.dragging { cursor: grabbing; }
+/* 地圖填滿整個畫面：park.js 的 fit() 依畫面大小把 .park-in 放大到蓋滿（多出來的部分可以拖曳、滑動） */
 .park-in { position: relative; width: 100%; aspect-ratio: 16 / 10; container-type: inline-size; }
 @supports not (aspect-ratio: 1) { .park-in { height: 0; padding-top: 62.5%; } }
-.park-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
-/* 手機：地圖比螢幕寬，左右滑動看 */
-html.dev-phone .park { width: calc(100% + 24px); margin-left: -12px; margin-right: -12px; border-radius: 0; box-shadow: none; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-html.dev-phone .park::-webkit-scrollbar { display: none; }
-html.dev-phone .park-in { width: 820px; }
-.park-swipe { display: none; text-align: center; color: var(--ink-soft); font-size: .9em; margin: 6px 0 0; }
-html.dev-phone .park-swipe { display: block; }
+.park-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.park-swipe { display: none; }
 .zone { position: absolute; display: block; text-decoration: none; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s; }
 .zone:hover { transform: translateY(-4px) scale(1.03); z-index: 5; }
 .zone:active { transform: translateY(1px); }
@@ -675,8 +672,6 @@ html.dev-phone .zone-panel { width: 100%; max-height: none; min-height: 100%; bo
 #zone-ani.munch { animation: munch .5s ease-in-out 2; }
 @keyframes munch { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.08, .92); } 60% { transform: scale(.95, 1.06); } }
 @media (prefers-reduced-motion: reduce) { #zone-ani.munch { animation: none; } }
-.zbr { display: none; }
-html.dev-phone .zbr { display: inline; }
 /* 飼養員打招呼 */
 .keeper-ov { align-items: flex-end; }
 .keeper { position: relative; width: min(100%, 760px); display: flex; align-items: flex-end; gap: 0; margin-bottom: 4vh; animation: keeper-in .45s ease-out; }
@@ -696,3 +691,51 @@ html.dev-phone .zbr { display: inline; }
   html:not(.dev-phone) .keeper { width: min(100%, 1180px); }
   html:not(.dev-phone) #keeper-text { white-space: nowrap; font-size: clamp(17px, 2.1vw, 28px); }
 }
+
+/* 寬螢幕（電腦、平板橫放）的 10 題小遊戲：左邊打怪、中間題目、右邊數字鍵盤，鍵盤不會擋住題目 */
+@media (min-width: 700px) and (min-aspect-ratio: 5/4) {
+  html:not(.dev-phone) #round { display: grid; grid-template-columns: minmax(150px, 16%) 1fr minmax(260px, 30%); grid-template-rows: auto minmax(0, 1fr); }
+  html:not(.dev-phone) #round > .hud { grid-column: 1 / -1; }
+  html:not(.dev-phone) #round > .arena { grid-column: 1; grid-row: 2; width: auto; height: auto; min-height: 260px; margin: 12px 0 12px 12px; align-self: stretch;
+    background: linear-gradient(#EAF4FB, #F6F1E4 75%); }
+  html:not(.dev-phone) #round > .calc { grid-column: 2; grid-row: 2; min-width: 0; overflow-y: auto; }
+  html:not(.dev-phone) #round:has(#r-keypad[hidden]) > .calc { grid-column: 2 / -1; }
+  html:not(.dev-phone) #round > .keypad { grid-column: 3; grid-row: 2; align-content: center; max-width: none; margin: 0; border-top: 0; border-left: 2px solid var(--line); }
+  html:not(.dev-phone) #round > .keypad button { min-height: min(84px, 15vh); }
+  /* 直的戰場：怪獸在上、狐狸在下，星星往上丟 */
+  html:not(.dev-phone) #round .ar-mon { top: 16px; right: auto; left: 50%; margin-left: -45px; width: 90px; height: 90px; bottom: auto; }
+  /* 血條變直的：放在左邊，從上往下減少 */
+  html:not(.dev-phone) #round .ar-hp { top: 20px; bottom: 34px; left: 10px; width: 16px; height: auto; transform: none; display: flex; flex-direction: column; justify-content: flex-end; }
+  html:not(.dev-phone) #round .ar-hp i { width: 100%; height: var(--hp, 100%); flex: none; transition: height .35s; }
+  html:not(.dev-phone) #round .ar-fox { left: 50%; margin-left: -50px; width: 100px; height: 150px; bottom: 8px; }
+  html:not(.dev-phone) #round .arena::after { height: 22px; }
+  html:not(.dev-phone) #round .ar-shot { left: 50%; margin-left: 14px; width: 32px; height: 32px; bottom: 120px; }
+  html:not(.dev-phone) #round .ar-shot.fly { animation-name: shotUp; }
+}
+@keyframes shotUp { 0% { opacity: 1; transform: translateY(0) rotate(0); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(-100vh + 360px)) rotate(360deg); } }
+
+/* 九九應用題的圖（盤子、線段圖） */
+.nw-pic { width: min(100%, 560px); max-height: 38vh; height: auto; }
+.nw-name { font: 700 22px var(--font); fill: var(--ink); }
+.nw-num { font: 700 24px var(--font); fill: var(--ink); }
+.nw-small { font: 700 18px var(--font); fill: var(--ink); }
+.nw-ask { fill: #D9483B; font-size: 30px; }
+
+/* 地圖上方的標題列：一行就好，把空間留給樂園 */
+.map-hero { flex: none; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 16px; padding: 8px 72px 8px 16px; background: var(--bg); border-bottom: 3px solid #B98A4F; }
+.map-hero h1 { margin: 0; padding: 0; font-size: clamp(22px, 3vw, 34px); }
+.map-hero .total { margin: 0; }
+.map-hero .set-btn { top: 50%; right: 10px; transform: translateY(-50%); min-width: 48px; min-height: 48px; }
+@media (max-width: 600px) { .map-hero { padding: 6px 62px 6px 10px; gap: 2px 10px; } .map-hero h1 { font-size: min(6vw, 24px); padding: 0; } .map-hero p #grade-sub { display: none; } .map-hero .total { padding: 0 12px; font-size: 1em; } }
+
+/* 走在樂園裡的飼養員（js/park.js） */
+.walker { position: absolute; width: 5.2%; z-index: 40; pointer-events: none; transform: translate(-50%, -96%); }
+.walker::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: -1%; height: 9%; border-radius: 50%; background: rgba(30, 40, 10, .35); filter: blur(2px); }
+.walker .wk-flip { position: relative; }
+.walker.left .wk-flip { transform: scaleX(-1); }
+.walker img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); transform-origin: 50% 100%; }
+.walker.walking img { animation: wk-step .34s ease-in-out infinite alternate; }
+.walker.wave img { animation: wk-hop .5s ease-out 2; }
+@keyframes wk-step { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-5%) rotate(3deg); } }
+@keyframes wk-hop { 50% { transform: translateY(-10%); } }
+@media (prefers-reduced-motion: reduce) { .walker.walking img, .walker.wave img { animation: none; } }
